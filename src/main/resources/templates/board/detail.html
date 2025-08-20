@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>상세</title></head>
+<body>
+<h1 th:text="${post.title}">제목</h1>
+<p><b>작성자:</b> <span th:text="${post.writer}">writer</span></p>
+<p th:text="${post.content}">content</p>
+<p>
+  <a th:href="@{|/board/${post.idx}/edit|}">글수정</a>
+</p>
+<form th:action="@{|/board/${post.idx}/delete|}" method="post" style="display:inline">
+  <button type="submit" onclick="return confirm('정말 삭제할까요?')">글삭제</button>
+</form>
+<hr>
+<h3 id="comments">댓글</h3>
+<!-- <ul>
+  <li th:each="c : ${comments}">
+    <b th:text="${c.writer}">writer</b> :
+    <span th:text="${c.content}">content</span>
+  </li>
+</ul> -->
+<li th:each="c : ${comments}">
+  <b th:text="${c.writer}">writer</b> :
+  <span th:text="${c.content}">content</span>
+  <form th:action="@{|/board/${post.idx}/comments/${c.idx}/delete|}" method="post" style="display:inline">
+    <button type="submit">댓글삭제</button>
+  </form>
+</li>
+
+<!-- 댓글 작성 폼 -->
+<form th:action="@{|/board/${post.idx}/comments|}" method="post">
+  <div>작성자: <input type="text" name="writer" required></div>
+  <div>내용: <textarea name="content" rows="3" cols="60" required></textarea></div>
+  <button type="submit">댓글 등록</button>
+</form>
+<!-- 각 댓글 옆에 삭제 버튼 -->
+
+  
+</ul>
+<a th:href="@{/board}">목록</a>
+</body>
+</html>

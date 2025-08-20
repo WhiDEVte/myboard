@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>글 수정</title></head>
+<body>
+<h1>글 수정</h1>
+
+<form th:action="@{|/board/${form.idx}/edit|}" method="post">
+  <div>제목: <input type="text" name="title" th:value="${form.title}" required></div>
+  <div>내용: <textarea name="content" rows="8" cols="80" th:text="${form.content}" required></textarea></div>
+  <button type="submit">수정 저장</button>
+  <a th:href="@{|/board/${form.idx}|}">취소</a>
+</form>
+
+</body>
+</html>

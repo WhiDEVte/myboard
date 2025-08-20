@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.myboard.mapper.CommunityCommentMapper">
+
+  <resultMap id="CommentMap" type="org.iclass.myboard.dto.CommunityCommentDto">
+    <id property="idx" column="idx"/>
+    <result property="mref" column="mref"/>
+    <result property="writer" column="writer"/>
+    <result property="content" column="content"/>
+    <result property="readCount" column="readcount"/>
+    <result property="createdAt" column="createdat"/>
+    <result property="ip" column="ip"/>
+    <result property="heart" column="heart"/>
+  </resultMap>
+
+  <select id="findByPost" parameterType="long" resultMap="CommentMap">
+    SELECT * FROM COMMUNITYCOMMENTS WHERE MREF = #{mref} ORDER BY idx ASC
+  </select>
+
+  <insert id="insert" parameterType="org.iclass.myboard.dto.CommunityCommentDto">
+    INSERT INTO COMMUNITYCOMMENTS (idx, mref, writer, content, readcount, createdat, ip, heart)
+    VALUES (comment_idx_seq.NEXTVAL, #{mref}, #{writer}, #{content}, 0, SYSTIMESTAMP, #{ip}, 0)
+  </insert>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM COMMUNITYCOMMENTS WHERE idx = #{idx}
+  </delete>
+
+</mapper>

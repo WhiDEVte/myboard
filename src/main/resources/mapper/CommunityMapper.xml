@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iclass.myboard.mapper.CommunityMapper">
+
+  <resultMap id="CommunityMap" type="org.iclass.myboard.dto.CommunityDto">
+    <id property="idx" column="idx"/>
+    <result property="writer" column="writer"/>
+    <result property="title" column="title"/>
+    <result property="content" column="content"/>
+    <result property="readCount" column="readcount"/>
+    <result property="createdAt" column="createdat"/>
+    <result property="ip" column="ip"/>
+    <result property="commentCount" column="commentcount"/>
+  </resultMap>
+
+  <select id="countAll" resultType="int">
+    SELECT COUNT(*) FROM COMMUNITY
+  </select>
+
+  <select id="findPage" resultMap="CommunityMap">
+    SELECT * FROM (
+      SELECT rownum rnum, t.*
+      FROM (SELECT * FROM COMMUNITY ORDER BY idx DESC) t
+    )
+    WHERE rnum BETWEEN #{start} AND #{end}
+  </select>
+
+  <select id="findById" parameterType="long" resultMap="CommunityMap">
+    SELECT * FROM COMMUNITY WHERE idx = #{idx}
+  </select>
+
+  <update id="increaseReadCount" parameterType="long">
+    UPDATE COMMUNITY SET READCOUNT = READCOUNT + 1 WHERE idx = #{idx}
+  </update>
+
+  <insert id="insert" parameterType="org.iclass.myboard.dto.CommunityDto">
+    INSERT INTO COMMUNITY (idx, writer, title, content, readcount, createdat, ip, commentcount)
+    VALUES (community_idx_seq.NEXTVAL, #{writer}, #{title}, #{content}, 0, SYSTIMESTAMP, #{ip}, 0)
+  </insert>
+
+  <update id="update" parameterType="org.iclass.myboard.dto.CommunityDto">
+    UPDATE COMMUNITY
+    SET title = #{title}, content = #{content}
+    WHERE idx = #{idx}
+  </update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM COMMUNITY WHERE idx = #{idx}
+  </delete>
+
+  <update id="updateCommentCountPlus" parameterType="long">
+    UPDATE COMMUNITY SET COMMENTCOUNT = COMMENTCOUNT + 1 WHERE idx = #{idx}
+  </update>
+
+  <update id="updateCommentCountSync" parameterType="long">
+    UPDATE COMMUNITY
+    SET COMMENTCOUNT = (SELECT COUNT(*) FROM COMMUNITYCOMMENTS WHERE MREF = #{idx})
+    WHERE idx = #{idx}
+  </update>
+
+</mapper>
